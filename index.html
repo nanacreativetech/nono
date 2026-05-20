@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nono cafe</title>
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f361.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css"> 
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/tooplate-antique-cafe.css">
+    
+    <style>
+        :root {
+            --color-blue-1: #89C7E7;
+            --color-blue-2: #ADD8E5;
+            --color-blue-3: #C4EBF1;
+            --color-yellow-1: #FFFFC2;
+            --color-yellow-2: #FFF684;
+            --color-yellow-3: #FFD301;
+            --text-on-light: #333333; 
+        }
+
+        body {
+            background-color: var(--color-blue-2) !important;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-on-light);
+            margin: 0;
+        }
+
+        h1, h2, h3 { font-family: 'Poppins', sans-serif !important; font-weight: 600; }
+
+        #tm-nav { background-color: var(--color-blue-1); top: 0; }
+        #tm-nav a { color: #FFFFFF !important; font-weight: 500; }
+        #tm-nav a:hover { color: var(--color-yellow-3) !important; }
+
+        #intro { background-color: var(--color-blue-3); padding-top: 40px; }
+        #intro .bg-black.bg-opacity-70 {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            border-radius: 20px;
+        }
+
+        .intro-outer {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            width: 100%;
+            padding: 0 40px;
+            box-sizing: border-box;
+            margin-bottom: 24px;
+            gap: 0;
+        }
+
+        .intro-mascot {
+            flex-shrink: 0;
+            z-index: 2;
+            margin-right: -40px;
+            align-self: flex-end;
+        }
+
+        .intro-mascot img {
+            height: 420px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(4px 8px 20px rgba(0,0,0,0.12));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-12px); }
+        }
+
+        .intro-box {
+            flex: 1 1 0;
+            background-color: rgba(255, 255, 255, 0.90);
+            border-radius: 20px;
+            padding: 3rem 3.5rem 3rem 5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            min-width: 0;
+        }
+
+        @media (max-width: 1023px) {
+            .intro-outer { flex-direction: column; align-items: center; padding: 0 16px; }
+            .intro-mascot { margin-right: 0; margin-bottom: -20px; }
+            .intro-mascot img { height: 240px; }
+            .intro-box { padding: 2.5rem 2rem; width: 100%; text-align: center; }
+        }
+
+        /* MENU */
+        #menu { background-color: var(--color-yellow-1); }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
+        @media (min-width: 641px) and (max-width: 1023px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .menu-card {
+            background-color: var(--color-yellow-2);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+        .menu-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .menu-card h3 { color: var(--color-yellow-3); font-size: 1.1rem; font-weight: 600; margin: 0; }
+        .menu-card .harga { color: #333; font-size: 0.95rem; font-weight: 400; }
+
+        /* ABOUT */
+        #about { background-color: var(--color-blue-2); }
+
+        /* CONTACT */
+        #contact { background-color: var(--color-yellow-2); }
+
+        .contact-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .contact-info-row i {
+            color: var(--color-blue-1);
+            font-size: 1rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+        .contact-info-row p { margin: 0; color: #555; font-size: 1rem; line-height: 1.7; }
+
+        /* Contact & footer */
+        .tm-bg-brown { background-color: var(--color-yellow-2) !important; border-radius: 15px; }
+        .tm-text-yellow { color: var(--color-yellow-3) !important; font-weight: 600; }
+        .tm-bg-green { background-color: var(--color-blue-1) !important; }
+        footer { background-color: var(--color-blue-1); padding: 2rem 0; color: white; }
+        .tm-text-gold { color: var(--color-yellow-3) !important; }
+    </style>
+</head>
+<body>    
+    <div id="intro">
+        <nav id="tm-nav" class="fixed w-full z-50">
+            <div class="tm-container mx-auto px-2 md:py-6 text-right">
+                <button class="md:hidden py-2 px-2" id="menu-toggle"><i class="fas fa-2x fa-bars"></i></button>
+                <ul class="mb-3 md:mb-0 text-2xl font-normal flex justify-end flex-col md:flex-row">
+                    <li class="inline-block mb-4 mx-4"><a href="#intro" class="py-1 md:py-3 px-4">Intro</a></li>
+                    <li class="inline-block mb-4 mx-4"><a href="#menu" class="py-1 md:py-3 px-4">Menu</a></li>
+                    <li class="inline-block mb-4 mx-4"><a href="#about" class="py-1 md:py-3 px-4">About</a></li>
+                    <li class="inline-block mb-4 mx-4"><a href="#contact" class="py-1 md:py-3 px-4">Contact</a></li>
+                </ul>
+            </div>            
+        </nav>
+
+        <div style="padding-top: 70px; padding-bottom: 40px;">
+            <div class="intro-outer">
+                <div class="intro-mascot">
+                    <img src="img/nanaitb.png" alt="Maskot Nana">
+                </div>
+                <div class="intro-box">
+                    <h1 class="text-5xl md:text-6xl mb-6">Cafe Nana</h1>
+                    <p class="tm-text-gold text-2xl md:text-3xl font-semibold mb-6">Menyediakan makanan apa saja suka-suka Nana.</p>
+                    <div class="inline-block">
+                        <a href="#menu" class="flex justify-center items-center bg-black bg-opacity-70 py-4 px-8 rounded-lg font-bold text-xl transition shadow-xl border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black">
+                            <i class="fas fa-coffee mr-3"></i>
+                            <span>Lihat Menu</span>                        
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mx-10">
+                <div class="bg-black bg-opacity-70 p-10 mb-5 shadow-lg rounded-xl text-center">
+                    <!-- Teks digelapkan biar kebaca, link send us a message pakai warna gelap -->
+                    <p class="leading-8 text-sm font-medium" style="color: #222222 !important;">
+                        Cafe milik Nasywa Nuria calon mahasiswa Institut Teknologi Bandung.
+                        If you have any question, please <a rel="nofollow" href="https://wa.me/+6285729096196" target="_parent" class="underline transition" style="color: #1a6fa8;">send us a message</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu" class="py-12 sm:py-20">
+        <div class="container mx-auto tm-container px-4">
+            <div class="text-center mb-16">
+                <h2 class="bg-white tm-text-brown py-6 px-12 text-4xl font-medium inline-block rounded-md shadow-md">Our Cafe Menu</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="img/mochi.png" alt="Mochi">
+                    <h3>Mochi</h3>
+                    <p class="harga">5K/ea</p>
+                </div>
+                <div class="menu-card">
+                    <img src="img/ayamsambelijo.png" alt="Nasi Ayam Sambel Ijo">
+                    <h3>Nasi Ayam Sambel Ijo</h3>
+                    <p class="harga">20K/porsi</p>
+                </div>
+                <div class="menu-card">
+                    <img src="img/dubai.png" alt="Dubai Chewy Cookie">
+                    <h3>Dubai Chewy Cookie</h3>
+                    <p class="harga">35K/ea</p>
+                </div>
+                <div class="menu-card">
+                    <img src="img/cookie.png" alt="Cookie">
+                    <h3>Cookie</h3>
+                    <p class="harga">10K/ea</p>
+                </div>
+                <div class="menu-card">
+                    <img src="img/pudding.png" alt="Pudding">
+                    <h3>Pudding</h3>
+                    <p class="harga">10K/ea</p>
+                </div>
+                <div class="menu-card">
+                    <img src="img/donut.png" alt="Donut">
+                    <h3>Donut</h3>
+                    <p class="harga">10K/ea</p>
+                </div>
+            </div>
+        </div>        
+    </div>
+
+    <!-- ABOUT: video + cerita + instagram -->
+    <div id="about" class="py-12 sm:py-20">
+        <div class="container mx-auto tm-container px-4">
+            <div style="display:flex; flex-direction:row; align-items:stretch; gap:24px; flex-wrap:wrap;">
+
+                <!-- Kotak video di kiri: 1:1 -->
+                <div style="flex:0 0 380px; height:380px; background:rgba(255,255,255,0.85); border-radius:20px; padding:20px; box-shadow:0 8px 30px rgba(0,0,0,0.08); display:flex; align-items:center; justify-content:center;">
+                    <video autoplay loop muted playsinline
+                        style="width:100%; height:100%; border-radius:12px; object-fit:cover; object-position:center 30%; display:block;">
+                        <source src="img/kicau.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- Kotak teks: cerita + instagram -->
+                <div style="flex:1; min-width:280px; background:rgba(255,255,255,0.85); border-radius:20px; padding:2.5rem 3rem; box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+                    <h2 class="mb-4 text-4xl font-medium" style="color: var(--color-yellow-3) !important;">About Cafe Nana</h2>
+                    <p class="text-lg leading-9 text-gray-700 mb-6">
+                        Cafe Nana adalah usaha kecil milik Nasywa Nuria, siswi kelas XI F MAN 1 Yogyakarta yang tengah berjuang menggapai impian masuk Sekolah Teknik Elektro dan Informatika Institut Teknologi Bandung. Cafe ini hadir untuk menyediakan jajanan dan makanan favorit dengan harga ramah di kantong pelajar. Semua menu dibuat dengan penuh semangat dan cinta! ☕🍪
+                    </p>
+
+                    <!-- INSTAGRAM -->
+                    <div style="display:flex; align-items:flex-start; gap:10px;">
+                        <i class="fab fa-instagram" style="color:var(--color-blue-1); margin-top:4px; flex-shrink:0; font-size:1.2rem;"></i>
+                        <p style="margin:0; color:#555; font-size:1.05rem; line-height:1.8;">
+                            <strong>Instagram:</strong>
+                            <a href="https://instagram.com/nasywaanuria" target="_blank" style="color:var(--color-blue-1); text-decoration:none;">@nasywaanuria</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tombol ke Contact -->
+            <div style="text-align:right; margin-top:20px;">
+                <a href="#contact" class="inline-block tm-bg-green transition text-white text-xl pt-3 pb-4 px-8 rounded-md font-bold shadow-md">
+                    <i class="far fa-comments mr-4"></i> Contact Us
+                </a>
+            </div>
+        </div>        
+    </div>
+
+    <!-- CONTACT: jam buka + lokasi + maps + order WA -->
+    <div id="contact" class="py-12 sm:py-20 relative">
+        <div class="container mx-auto tm-container px-4">
+            <div style="display:flex; justify-content:center;">
+
+                <div style="width:100%; max-width:680px; background:rgba(255,255,255,0.85); border-radius:20px; padding:3rem 3.5rem; box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+                    <h2 class="text-4xl mb-3 font-bold" style="color: #4A90B8 !important;">Contact Us</h2>
+
+                    <p style="color:#555; font-size:1.05rem; margin-bottom:20px; line-height:1.7;">
+                        We operate on a <strong>Pre-Order (PO)</strong> system! Please reach out to us via WhatsApp to place your order. We will start processing your order as soon as your confirmation is received.
+                    </p>
+
+                    <!-- READY -->
+                    <div class="contact-info-row">
+                        <i class="fas fa-clock"></i>
+                        <p><strong>Ready :</strong> Senin – Jumat, Jam Istirahat & Jam Pulang Sekolah</p>
+                    </div>
+
+                    <!-- PICK-UP -->
+                    <div class="contact-info-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p><strong>Pick-up :</strong> Gazebo XI F MAN 1 Yogyakarta, Jl. C. Simanjuntak 60</p>
+                    </div>
+
+                    <!-- PAYMENT -->
+                    <div class="contact-info-row">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <p><strong>Payment :</strong> Cash only</p>
+                    </div>
+
+                    <!-- TOMBOL ORDER WA + MAPS -->
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; justify-content:center;">
+                        <a href="https://wa.me/+6285729096196?text=Halo%20Kak%20Nana!%20Aku%20mau%20order%20dong%20😊" target="_blank"
+                            style="display:inline-flex; align-items:center; gap:10px; background-color:#FFD301; color:#333; font-weight:700; font-size:1rem; padding:12px 24px; border-radius:12px; text-decoration:none; box-shadow:0 4px 15px rgba(255,211,1,0.4);">
+                            <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i>
+                            Order via WhatsApp
+                        </a>
+                        <a href="https://goo.gl/maps/dXViG2rdqh7XozfL6" target="_blank"
+                            style="display:inline-flex; align-items:center; gap:10px; background-color:#FFD301; color:#333; font-weight:700; font-size:1rem; padding:12px 24px; border-radius:12px; text-decoration:none; box-shadow:0 4px 15px rgba(255,211,1,0.4);">
+                            <i class="fas fa-map-marked-alt" style="font-size:1.2rem;"></i>
+                            Open Maps
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <footer class="text-center">
+        <div class="container mx-auto px-4">
+            <span>&copy; 2026 Nana Cafe. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/jquery.singlePageNav.min.js"></script>
+    <script>
+        $(function(){
+            $('#tm-nav').singlePageNav();
+            $('#menu-toggle').click(function(){
+                $('#tm-nav ul').toggleClass('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
